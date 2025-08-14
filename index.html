@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi Portafolio | Profesional</title>
+  <meta name="description" content="Portafolio profesional elegante en tema negro." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#050505;          /* negro más profundo */
+      --panel:#0B0B0B;       /* paneles muy oscuros */
+      --ink:#F5F5F5;         /* texto principal más brillante */
+      --muted:#8A8A8A;       /* texto secundario gris medio */
+      --brand:#FFD700;       /* acento dorado */
+      --line:#1A1A1A;        /* bordes aún más oscuros */
+      --glow:0 0 0 1px rgba(255,255,255,.04), 0 10px 25px rgba(0,0,0,.7);
+      --radius:18px;
+      --radius-lg:28px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 800px at 80% -20%, rgba(255,255,255,.04), transparent 40%),
+                  radial-gradient(900px 600px at -20% 20%, rgba(255,255,255,.03), transparent 45%),
+                  var(--bg);
+      line-height:1.6;
+      letter-spacing:.2px;
+    }
+    a{color:var(--ink); text-decoration:none}
+    a:hover{opacity:.9}
+
+    /* Layout */
+    .wrap{max-width:1100px; margin:0 auto; padding:28px 20px 60px}
+
+    header{
+      display:grid;
+      grid-template-columns:120px 1fr auto;
+      gap:22px; align-items:center;
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0));
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      padding:22px; box-shadow:var(--glow);
+      backdrop-filter: blur(6px);
+    }
+    .avatar{
+      width:110px; height:110px; border-radius:50%;
+      overflow:hidden; border:1px solid var(--line);
+      box-shadow: 0 6px 20px rgba(0,0,0,.45);
+      background:#0e0e0e;
+    }
+    .avatar img{width:100%; height:100%; object-fit:cover; display:block}
+
+    .title h1{margin:0 0 6px; font-size:28px; font-weight:700; letter-spacing:.4px}
+    .title p{margin:0; color:var(--muted); font-size:15px}
+
+    .header-actions{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px; border-radius:14px; border:1px solid var(--line);
+      background:var(--panel); color:var(--ink); cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, background .2s ease;
+      box-shadow: var(--glow);
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn.primary{
+      background:var(--brand);
+      color:#000;
+      border-color:var(--brand);
+    }
+    .btn.primary:hover{background:#e6c200}
+
+    /* Tabs */
+    .tabs{margin-top:22px;}
+    .tab-list{display:flex; gap:10px; flex-wrap:wrap}
+    .tab{
+      padding:10px 14px; border-radius:12px;
+      border:1px solid var(--line); background:rgba(255,255,255,.02);
+      color:var(--muted); cursor:pointer; user-select:none;
+    }
+    .tab.active{color:var(--ink); background:rgba(255,255,255,.06)}
+
+    .panel{
+      margin-top:16px; border:1px solid var(--line); border-radius:var(--radius);
+      background:var(--panel); padding:22px; box-shadow:var(--glow);
+    }
+
+    /* Grid cards */
+    .grid{display:grid; gap:16px}
+    @media(min-width:740px){ .grid.cols-3{grid-template-columns:repeat(3, 1fr)} }
+    @media(min-width:740px){ .grid.cols-2{grid-template-columns:repeat(2, 1fr)} }
+
+    .card{
+      border:1px solid var(--line); border-radius:16px; padding:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));
+      transition:transform .18s ease, border-color .2s ease;
+    }
+    .card:hover{transform:translateY(-2px); border-color:#2b2b2b}
+    .card h3{margin:0 0 8px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+
+    /* Timeline */
+    .timeline{position:relative; margin-left:8px}
+    .timeline::before{content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background:#242424}
+    .item{position:relative; padding-left:28px; margin:14px 0}
+    .item::before{content:""; position:absolute; left:4px; top:.5em; width:12px; height:12px; border-radius:50%; background:#2c2c2c; border:1px solid #3a3a3a}
+    .item .when{font-size:12px; color:#b9b9b9}
+
+    /* Footer */
+    footer{margin-top:30px; text-align:center; color:#8c8c8c; font-size:13px}
+
+    /* Tooltips */
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 10px; font-size:12px; color:#cfcfcf; border:1px solid var(--line); border-radius:999px; background:#121212}
+    .chip[data-tip]{position:relative}
+    .chip[data-tip]:hover::after{
+      content:attr(data-tip);
+      position:absolute; left:50%; transform:translateX(-50%);
+      bottom:calc(100% + 8px); white-space:nowrap; padding:6px 10px; border-radius:8px;
+      background:#1a1a1a; color:#eaeaea; border:1px solid #2a2a2a; font-size:12px;
+      box-shadow:var(--glow);
+    }
+
+    /* Accordion */
+    .accordion details{border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:#111;}
+    .accordion details + details{margin-top:10px}
+    .accordion summary{cursor:pointer; font-weight:600}
+    .accordion p{color:var(--muted);}
+
+    /* Socials */
+    .socials{display:flex; gap:10px}
+    .icon{width:18px; height:18px; display:inline-block}
+
+    /* Accessibility helpers */
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HEADER -->
+    <header>
+      <div class="avatar" aria-hidden="true">
+        <img src="foto.jpeg" alt="Foto de perfil" />
+      </div>
+      <div class="title">
+        <h1>Carlos Munguia</h1>
+        <p>Diseñador Gráfico · La Ceiba, Honduras</p>
+        <div class="socials" aria-label="Enlaces sociales">
+  <a class="chip" href="#" target="_blank" rel="noopener" data-tip="GitHub">
+    <span class="icon" aria-hidden="true">💻</span> Diseñador-Programador
+  </a>
+  <a class="chip" href="mailto:raulmejia1742@gmail.com" data-tip="Envíame un correo">
+    <span class="icon" aria-hidden="true">✉️</span> raulmejia1742@gmail.com
+  </a>
+  <a class="chip" href="https://wa.me/50488655980?text=Hola%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" data-tip="Escríbeme por WhatsApp">
+    <span class="icon" aria-hidden="true">📱</span> WhatsApp
+  </a>
+</div>
+
+     <div class="header-actions">
+  <button class="btn primary" id="contactBtn">Contactar</button>
+  <a class="btn" href="Cv Carlos Munguia 2.pdf" download="Carlos_Munguia_CV.pdf">Descargar CV</a>
+</div>
+
+    </header>
+
+    <!-- TABS -->
+    <section class="tabs" aria-label="Contenido principal">
+      <div class="tab-list" role="tablist">
+        <button class="tab active" data-tab="sobre-mi" role="tab" aria-selected="true">Sobre mí</button>
+        <button class="tab" data-tab="experiencia" role="tab">Experiencia</button>
+        <button class="tab" data-tab="proyectos" role="tab">Proyectos</button>
+        <button class="tab" data-tab="contacto" role="tab">Contacto</button>
+      </div>
+
+      <!-- Panel: Sobre mí -->
+      <div class="panel" id="panel-sobre-mi" role="tabpanel">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Perfil profesional</h3>
+            <p>
+           
+Desarrollador web y programador con experiencia en C++ y Python, complementado con un manejo avanzado de Microsoft Office y una sólida trayectoria en diseño gráfico.
+Especialista en mantenimiento y reparación de hardware y software, con conocimientos en redes informáticas.
+Formación académica básica y media completa.
+
+Experiencia en el sector comercial como impulsador de ventas en tienda y en campo, con habilidades en atención al cliente, gestión de bodega y control de inventario.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Habilidades Clave</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span class="chip" data-tip="Nivel avanzado">Gestión de Proyectos</span>
+              <span class="chip" data-tip="Nivel avanzado">Análisis de Datos</span>
+              <span class="chip" data-tip="Nivel intermedio">UX/UI</span>
+              <span class="chip" data-tip="Nivel avanzado">Comunicación</span>
+              <span class="chip" data-tip="Nivel intermedio">Liderazgo</span>
+               <span class="chip" data-tip="Nivel avanzado">Creatividad</span>
+              <span class="chip" data-tip="Nivel intermedio">Desarrollo Competitivo</span>
+              <span class="chip" data-tip="Nivel avanzado">Fluidez</span>
+              <span class="chip" data-tip="Nivel intermedio">Motivador</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <div class="accordion">
+            <details>
+              <summary>Certificaciones</summary>
+              <p> Google Data Analytics, etc.</p>
+            </details>
+            <details>
+              <summary>Logros Destacados</summary>
+              <p>Creador de páginas web con enfoque moderno y funcional-
+
+Diseñador destacado con estilo creativo y atención al detalle-
+
+Campeón en análisis de datos, optimizando información para decisiones estratégicas.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Experiencia -->
+      <div class="panel" id="panel-experiencia" role="tabpanel" hidden>
+        <div class="timeline">
+          <div class="item">
+            <div class="when">2024 -2025 · Loto Honduras</div>
+            <h3>Vendedor</h3>
+            <p class="muted">iImpulsador de ventas de productos Loto, iniciando en atención en local y
+posteriormente en trabajo de campo, realizando ventas en toda la zona de Atlántida.
+Encargado de la promoción, venta directa y asesoría a clientes sobre los productos,
+asegurando el cumplimiento de metas y ampliando la cartera de clientes en la región</p>
+          </div>
+          <div class="item">
+            <div class="when">2025
+Marzo- Junio · Price Home 09</div>
+            <h3>Vendedor</h3>
+            <p>IImpulsador de ventas en tienda y jefe de bodega con sólida experiencia en manejo
+de inventario, control de entradas y salidas de mercancía y supervisión de orden en
+almacén. Domino Excel para llevar registros y reportes de inventario de forma
+precisa, asegurando la disponibilidad de productos y optimizando el espacio en
+bodega. Con conocimientos en la organización de tienda, exhibición estratégica de
+productos y técnicas de colocación para maximizar la visibilidad y las ventas.
+Enfocado en el cumplimiento de objetivos, atención de calidad al cliente y apoyo al
+equipo de trabajo para mantener un ambiente ordenado y productivo dentro de la
+tienda.
+</p>
+          </div>
+          <div class="item">
+            <div class="when">2023 — 2025 · Independiente</div>
+            <h3>Diseñador - Programador</h3>
+            <p></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Proyectos -->
+    <div class="panel" id="panel-proyectos" role="tabpanel" hidden>
+  <div class="grid cols-3">
+    <article class="card">
+      <h3>Diseñador</h3>
+      <p>Diseñador de ideas innovadoras</p>
+      <div style="margin-top:10px; display:flex; gap:8px">
+        <a class="chip" href="#" target="_blank">Demo</a>
+        <a class="chip" href="#" target="_blank">Código</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Programador</h3>
+      <p>Diseñador y desarrollador web</p>
+      <div style="margin-top:10px; display:flex; gap:8px">
+        <a class="chip" href="#" target="_blank">Demo</a>
+        <a class="chip" href="#" target="_blank">Código</a>
+      </div>
+    </article>
+  </div>
+
+  <!-- Botón para mostrar imágenes -->
+  <div style="margin-top:20px; text-align:center;">
+    <button id="btn-imagenes" class="chip">Imágenes</button>
+  </div>
+
+  <!-- Catálogo de imágenes oculto al inicio -->
+  <div id="catalogo-imagenes" style="display:none; margin-top:20px;" class="grid cols-3">
+    <img src="1.jpeg" alt="Imagen 1" style="width:100%; border-radius:10px;">
+    <img src="2.jpeg" alt="Imagen 2" style="width:100%; border-radius:10px;">
+    <img src="3.jpeg" alt="Imagen 3" style="width:100%; border-radius:10px;">
+     <img src="4.jpeg" alt="Imagen 2" style="width:100%; border-radius:10px;">
+    <img src="5.jpeg" alt="Imagen 3" style="width:100%; border-radius:10px;">
+     <img src="6.jpeg" alt="Imagen 2" style="width:100%; border-radius:10px;">
+    <img src="7.jpg" alt="Imagen 3" style="width:100%; border-radius:10px;">
+     <img src="8.png" alt="Imagen 2" style="width:100%; border-radius:10px;">
+    <img src="9.png" alt="Imagen 3" style="width:100%; border-radius:10px;">
+    <!-- Puedes agregar más imágenes -->
+  </div>
+</div>
+
+<script>
+  document.getElementById("btn-imagenes").addEventListener("click", function(){
+    const catalogo = document.getElementById("catalogo-imagenes");
+    catalogo.style.display = (catalogo.style.display === "none" || catalogo.style.display === "") ? "grid" : "none";
+  });
+</script>
+
+        </div>
+      </div>
+
+      <!-- Panel: Contacto -->
+      <div class="panel" id="panel-contacto" role="tabpanel" hidden>
+        <form class="grid cols-2" onsubmit="event.preventDefault(); handleSend();">
+          <label class="card">
+            <span>Nombre</span>
+            <input required name="nombre" placeholder="Tu nombre" style="margin-top:6px; width:100%; padding:12px; border-radius:12px; background:#0e0e0e; border:1px solid var(--line); color:var(--ink)"/>
+          </label>
+          <label class="card">
+            <span>Email</span>
+            <input required type="email" name="email" placeholder="tucorreo@ejemplo.com" style="margin-top:6px; width:100%; padding:12px; border-radius:12px; background:#0e0e0e; border:1px solid var(--line); color:var(--ink)"/>
+          </label>
+          <label class="card" style="grid-column:1/-1">
+            <span>Mensaje</span>
+            <textarea required name="mensaje" rows="5" placeholder="Cuéntame sobre tu proyecto" style="margin-top:6px; width:100%; padding:12px; border-radius:12px; background:#0e0e0e; border:1px solid var(--line); color:var(--ink)"></textarea>
+          </label>
+          <div>
+            <button class="btn primary" type="submit">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Cmunguia · Todos los derechos reservados
+    </footer>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = {
+      'sobre-mi': document.getElementById('panel-sobre-mi'),
+      'experiencia': document.getElementById('panel-experiencia'),
+      'proyectos': document.getElementById('panel-proyectos'),
+      'contacto': document.getElementById('panel-contacto'),
+    };
+
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      const k = t.dataset.tab;
+      Object.values(panels).forEach(p => p.hidden = true);
+      panels[k].hidden = false;
+    }));
+
+    document.getElementById('contactBtn')?.addEventListener('click', () => {
+      document.querySelector('.tab[data-tab="contacto"]').click();
+      setTimeout(() => document.querySelector('input[name="nombre"]').focus(), 50);
+    });
+
+    function handleSend(){
+      alert('¡Gracias! Me pondré en contacto contigo muy pronto.');
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
